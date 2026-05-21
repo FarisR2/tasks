@@ -40,7 +40,7 @@ export function CategoryView() {
 
   if (category.type === 'folder') {
     return (
-      <div className="h-full flex flex-col bg-surface-50 dark:bg-surface-900">
+      <div className="h-full flex flex-col bg-surface-50 dark:bg-surface-950">
         <header className="px-4 sm:px-6 py-3 sm:py-4 border-b border-surface-100 dark:border-surface-800 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Folder size={18} className="text-amber-500 flex-shrink-0" />
@@ -60,7 +60,7 @@ export function CategoryView() {
   }
 
   return (
-    <div className="h-full flex flex-col bg-surface-50 dark:bg-surface-900">
+    <div className="h-full flex flex-col bg-surface-50 dark:bg-surface-950">
       <header className="px-4 sm:px-6 py-3 sm:py-4 border-b border-surface-100 dark:border-surface-800 flex items-center justify-between flex-shrink-0 gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <List size={18} className="text-brand-500 flex-shrink-0" />

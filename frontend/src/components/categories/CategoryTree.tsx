@@ -75,17 +75,17 @@ function CategoryNode({
       <div
         className={`group grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-1 rounded-xl text-sm transition-colors mx-1 sm:mx-2 min-w-0 ${
           selectedId === category.id
-            ? 'bg-brand-100 dark:bg-brand-500/20'
+            ? 'bg-brand-100 dark:bg-brand-600/30'
             : 'hover:bg-surface-100 dark:hover:bg-surface-800'
         }`}
         style={{ paddingLeft: `${indent}px` }}
       >
+
         <button
           onClick={() => onToggleExpanded(category.id, expanded)}
           disabled={!isFolder || children.length === 0}
-          className={`inline-flex h-8 w-6 items-center justify-center rounded-md hover:bg-surface-200 dark:hover:bg-surface-700 ${
-            !isFolder || children.length === 0 ? 'opacity-0 cursor-default' : ''
-          }`}
+          className={`inline-flex h-8 w-6 items-center justify-center rounded-md hover:bg-surface-200 dark:hover:bg-surface-700 ${!isFolder || children.length === 0 ? 'opacity-0 cursor-default' : ''
+            }`}
           aria-label={expanded ? 'Contraer' : 'Expandir'}
         >
           {isFolder && children.length > 0 &&
@@ -106,11 +106,10 @@ function CategoryNode({
             <List size={14} className="flex-shrink-0 text-brand-500" />
           )}
           <span
-            className={`truncate ${
-              selectedId === category.id
-                ? 'font-semibold text-brand-800 dark:text-brand-300'
-                : 'text-surface-700 dark:text-surface-300 font-medium'
-            }`}
+            className={`truncate ${selectedId === category.id
+              ? 'font-semibold text-brand-800 dark:text-brand-300'
+              : 'text-surface-700 dark:text-surface-300 font-medium'
+              }`}
           >
             {category.name}
           </span>
@@ -309,9 +308,10 @@ export function CategoryTree({ selectedId, onSelect }: CategoryTreeProps) {
   return (
     <div className="flex h-full min-w-0 flex-col py-2">
       <header className="mx-3 mb-3 mt-2 flex items-center justify-between gap-3 border-b border-surface-200/80 px-1 pb-3 dark:border-surface-800/80">
-        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-surface-400 dark:text-surface-500">
+        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-surface-600 dark:text-surface-200">
           Carpetas y listas
         </h2>
+
         <Button
           variant="default"
           size="default"
@@ -408,7 +408,7 @@ export function CategoryTree({ selectedId, onSelect }: CategoryTreeProps) {
             editCategory={{ id: cat.id, name: cat.name, type: cat.type }}
             open={!!categoryToEditId}
             onClose={() => setCategoryToEditId(null)}
-            onSubmit={() => {}}
+            onSubmit={() => { }}
             onEditSubmit={handleRename}
             isSubmitting={updateCategory.isPending}
           />

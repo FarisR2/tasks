@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, KeyRound, Mail, Shield, Upload, User, X } from 'lucide-react'
+import { Camera, KeyRound, Mail, Moon, Shield, Sun, Upload, User, X } from 'lucide-react'
 import { insforge } from '../../lib/insforge'
 import { useAuthStore } from '../../hooks/useAuthStore'
+import { useThemeStore } from '../../hooks/useThemeStore'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Input'
 
@@ -40,6 +41,7 @@ const sections: Array<{
 
 export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
   const { user, updateProfile } = useAuthStore()
+  const { theme, toggleTheme } = useThemeStore()
   const [activeSection, setActiveSection] = useState<SettingsSection>('profile')
   const [name, setName] = useState('')
   const [avatarUrl, setAvatarUrl] = useState('')
@@ -438,6 +440,42 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Tu nombre"
                   />
+                </div>
+
+                <div className="rounded-3xl border border-surface-200 bg-surface-50 p-5 dark:border-surface-800 dark:bg-surface-950">
+                  <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-surface-800 dark:text-surface-100">
+                    <Moon size={16} />
+                    Apariencia
+                  </div>
+                  <p className="mb-4 text-sm text-surface-500">
+                    ¿Desea usar el modo oscuro? Elegí el tema que más te guste.
+                  </p>
+                  <div className="flex bg-surface-200 dark:bg-surface-800 rounded-2xl p-1 w-fit">
+                    <button
+                      type="button"
+                      onClick={() => theme !== 'light' && toggleTheme()}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                        theme === 'light'
+                          ? 'bg-white text-brand-600 shadow-sm'
+                          : 'text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
+                      }`}
+                    >
+                      <Sun size={16} />
+                      Claro
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => theme !== 'dark' && toggleTheme()}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                        theme === 'dark'
+                          ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/20'
+                          : 'text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
+                      }`}
+                    >
+                      <Moon size={16} />
+                      Oscuro
+                    </button>
+                  </div>
                 </div>
 
                 <div className="flex justify-end">

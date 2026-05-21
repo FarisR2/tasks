@@ -82,7 +82,7 @@ export function Sidebar({ selectedCategoryId, onSelectCategory, open, onClose }:
   return (
     <>
       {/* Desktop: always visible */}
-      <aside className="hidden sm:flex sm:w-80 lg:w-72 shrink-0 bg-surface-50 dark:bg-surface-900 border-r border-surface-200 dark:border-surface-800 flex-col h-full">
+      <aside className="hidden sm:flex sm:w-80 lg:w-72 shrink-0 bg-surface-50 dark:bg-surface-950 border-r border-surface-200 dark:border-surface-800 flex-col h-full">
         {sidebarContent}
       </aside>
 
@@ -96,7 +96,7 @@ export function Sidebar({ selectedCategoryId, onSelectCategory, open, onClose }:
             />
           )}
           <aside
-            className={`fixed inset-y-0 left-0 z-50 w-[min(20rem,86vw)] bg-surface-50 dark:bg-surface-900 border-r border-surface-200 dark:border-surface-800 flex flex-col h-full transform transition-transform duration-200 sm:hidden ${
+            className={`fixed inset-y-0 left-0 z-50 w-[min(20rem,86vw)] bg-surface-50 dark:bg-surface-950 border-r border-surface-200 dark:border-surface-800 flex flex-col h-full transform transition-transform duration-200 sm:hidden ${
               open ? 'translate-x-0' : '-translate-x-full'
             }`}
           >
