@@ -37,20 +37,21 @@ export const useAuthStore = create<AuthState>()(
       },
       initialize: async () => {
         try {
-          // Try SDK first — it will refresh session via httpOnly cookie if present
-          const { data } = await insforge.auth.getCurrentUser()
+          const { data, error } = await insforge.auth.getCurrentUser()
+          if (error) throw error
+          
           if (data?.user) {
             set({ user: data.user, loading: false, initialized: true })
             return
           }
-        } catch {
-          // SDK session expired or cookie missing — fall through to persisted user
+        } catch (err) {
+          // If 401, the session is invalid for this instance
+          set({ user: null, loading: false, initialized: true })
+          return
         }
 
-        // Fallback: use persisted user from localStorage (still shows UI while re-auth needed)
-        const persistedUser = get().user
         set({
-          user: persistedUser ?? null,
+          user: null,
           loading: false,
           initialized: true,
         })

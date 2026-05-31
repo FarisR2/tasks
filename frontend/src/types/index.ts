@@ -50,3 +50,22 @@ export interface TaskNote {
 export type CategoryTree = Category & {
   children: CategoryTree[]
 }
+
+export interface Invitation {
+  id: string
+  category_id: string
+  email: string
+  token: string
+  invited_by: string
+  status: 'pending' | 'accepted' | 'expired'
+  created_at: string
+}
+
+export interface CategoryShare {
+  id: string
+  category_id: string
+  user_id: string
+  invited_by: string
+  role: 'viewer' | 'editor' | 'admin'
+  created_at: string
+}

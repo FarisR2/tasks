@@ -6,7 +6,8 @@ import { CreateTaskDialog } from '../tasks/CreateTaskDialog'
 import { TrashDialog } from './TrashDialog'
 import { DeleteWarningDialog } from '../warnings/DeleteWarningDialog'
 import { CategoryActionsMenu } from './CategoryActionsMenu'
-import type { Category } from '../../types'
+import { ShareCategoryDialog } from './ShareCategoryDialog'
+import type { Category } from '../../types/index'
 import {
   ChevronDown,
   ChevronRight,
@@ -29,6 +30,7 @@ function CategoryNode({
   onCreateTask,
   onEdit,
   onDelete,
+  onShare,
   pendingTaskCounts,
   expandedCategoryIds,
   onToggleExpanded,
@@ -43,6 +45,7 @@ function CategoryNode({
   onCreateTask: (categoryId: string) => void
   onEdit: (id: string) => void
   onDelete: (id: string) => void
+  onShare: (category: Category) => void
   pendingTaskCounts: Record<string, number>
   expandedCategoryIds: string[] | null
   onToggleExpanded: (categoryId: string, isExpanded: boolean) => void
@@ -132,6 +135,7 @@ function CategoryNode({
             }}
             onEdit={() => onEdit(category.id)}
             onDelete={() => onDelete(category.id)}
+            onShare={() => onShare(category)}
           />
         </div>
       </div>
@@ -149,6 +153,7 @@ function CategoryNode({
               onCreateTask={onCreateTask}
               onEdit={onEdit}
               onDelete={onDelete}
+              onShare={onShare}
               pendingTaskCounts={pendingTaskCounts}
               expandedCategoryIds={expandedCategoryIds}
               onToggleExpanded={onToggleExpanded}
@@ -195,6 +200,7 @@ export function CategoryTree({ selectedId, onSelect }: CategoryTreeProps) {
   const [taskCategoryId, setTaskCategoryId] = useState<string | null>(null)
   const [categoryToDeleteId, setCategoryToDeleteId] = useState<string | null>(null)
   const [categoryToEditId, setCategoryToEditId] = useState<string | null>(null)
+  const [categoryToShare, setCategoryToShare] = useState<Category | null>(null)
   const [trashOpen, setTrashOpen] = useState(false)
 
   const rootCategories = categories?.filter((c) => !c.parent_id) ?? []
@@ -305,6 +311,10 @@ export function CategoryTree({ selectedId, onSelect }: CategoryTreeProps) {
     setTaskCategoryId(categoryId)
   }
 
+  const handleShare = (category: Category) => {
+    setCategoryToShare(category)
+  }
+
   return (
     <div className="flex h-full min-w-0 flex-col py-2">
       <header className="mx-3 mb-3 mt-2 flex items-center justify-between gap-3 border-b border-surface-200/80 px-1 pb-3 dark:border-surface-800/80">
@@ -363,6 +373,7 @@ export function CategoryTree({ selectedId, onSelect }: CategoryTreeProps) {
               onCreateTask={handleCreateTask}
               onEdit={handleEdit}
               onDelete={handleDelete}
+              onShare={handleShare}
               pendingTaskCounts={pendingTaskCounts ?? {}}
               expandedCategoryIds={expandedCategoryIds}
               onToggleExpanded={handleToggleExpanded}
@@ -444,6 +455,14 @@ export function CategoryTree({ selectedId, onSelect }: CategoryTreeProps) {
       )}
 
       <TrashDialog open={trashOpen} onClose={() => setTrashOpen(false)} />
+
+      {categoryToShare && (
+        <ShareCategoryDialog
+          category={categoryToShare}
+          open={!!categoryToShare}
+          onOpenChange={(val) => !val && setCategoryToShare(null)}
+        />
+      )}
     </div>
   )
 }

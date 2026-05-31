@@ -74,7 +74,14 @@ export function AuthPage() {
         })
         if (authError) throw authError
         setAuth(data?.user ?? null)
-        navigate('/dashboard')
+        
+        const redirectPath = sessionStorage.getItem('redirect_after_login')
+        if (redirectPath) {
+          sessionStorage.removeItem('redirect_after_login')
+          navigate(redirectPath)
+        } else {
+          navigate('/dashboard')
+        }
       } else {
         const { data, error: authError } = await insforge.auth.signUp({
           email,
@@ -86,7 +93,13 @@ export function AuthPage() {
           setSuccess('Te enviamos un codigo de verificacion a tu email. Revisa tu bandeja de entrada.')
         } else {
           setAuth(data?.user ?? null)
-          navigate('/dashboard')
+          const redirectPath = sessionStorage.getItem('redirect_after_login')
+          if (redirectPath) {
+            sessionStorage.removeItem('redirect_after_login')
+            navigate(redirectPath)
+          } else {
+            navigate('/dashboard')
+          }
         }
       }
     } catch (err: any) {
@@ -114,7 +127,14 @@ export function AuthPage() {
       })
       if (verifyError) throw verifyError
       setAuth(data?.user ?? null)
-      navigate('/dashboard')
+      
+      const redirectPath = sessionStorage.getItem('redirect_after_login')
+      if (redirectPath) {
+        sessionStorage.removeItem('redirect_after_login')
+        navigate(redirectPath)
+      } else {
+        navigate('/dashboard')
+      }
     } catch (err: any) {
       setError(err.message || 'Codigo invalido o expirado')
     } finally {

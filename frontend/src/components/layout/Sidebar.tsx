@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { CategoryTree } from '../categories/CategoryTree'
 import { useAuthStore } from '../../hooks/useAuthStore'
-import { LogOut, Settings, X } from 'lucide-react'
+import { useCategorySharing } from '../../hooks/useCategorySharing'
+import { LogOut, Settings, X, Users, Folder, List } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { SettingsDialog } from '../settings/SettingsDialog'
 import { WarningDialog } from '../warnings/WarningDialog'
@@ -16,6 +17,7 @@ interface SidebarProps {
 
 export function Sidebar({ selectedCategoryId, onSelectCategory, open, onClose }: SidebarProps) {
   const { user, signOut } = useAuthStore()
+  const { sharedWithMe } = useCategorySharing()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [logoutOpen, setLogoutOpen] = useState(false)
   const avatarUrl = user?.profile?.avatar_url || `https://api.dicebear.com/8.x/identicon/svg?seed=${user?.email}`
@@ -30,11 +32,42 @@ export function Sidebar({ selectedCategoryId, onSelectCategory, open, onClose }:
 
   const sidebarContent = (
     <>
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto space-y-4">
         <CategoryTree
           selectedId={selectedCategoryId}
           onSelect={handleSelect}
         />
+
+        {sharedWithMe.data && sharedWithMe.data.length > 0 && (
+          <div className="py-2">
+            <header className="mx-3 mb-2 px-1">
+              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-surface-600 dark:text-surface-200 flex items-center gap-2">
+                <Users size={12} />
+                Compartidos conmigo
+              </h2>
+            </header>
+            <div className="space-y-0.5 px-2">
+              {sharedWithMe.data.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => handleSelect(cat.id)}
+                  className={`group flex w-full items-center gap-2 px-3 py-2 rounded-xl text-sm transition-colors ${
+                    selectedCategoryId === cat.id
+                      ? 'bg-brand-100 dark:bg-brand-600/30 font-semibold text-brand-800 dark:text-brand-300'
+                      : 'text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 font-medium'
+                  }`}
+                >
+                  {cat.type === 'folder' ? (
+                    <Folder size={14} className="flex-shrink-0 text-amber-500" />
+                  ) : (
+                    <List size={14} className="flex-shrink-0 text-brand-500" />
+                  )}
+                  <span className="truncate">{cat.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <footer className="border-t border-surface-200 dark:border-surface-800 p-3 sm:p-4">

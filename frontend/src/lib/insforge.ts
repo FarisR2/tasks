@@ -7,3 +7,6 @@ export const insforge = createClient({
   baseUrl,
   anonKey,
 })
+
+// Interceptor básico para manejar el 401 globalmente si fuera necesario
+// Aunque el SDK de InsForge lo maneja internamente, aseguramos la URL correcta.

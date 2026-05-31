@@ -1,14 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { MoreVertical, Pencil, Trash2, Plus } from 'lucide-react'
+import { MoreVertical, Pencil, Trash2, Plus, Users } from 'lucide-react'
 
 interface CategoryActionsMenuProps {
   isFolder: boolean
   onAdd: () => void
   onEdit: () => void
   onDelete: () => void
+  onShare?: () => void
 }
 
-export function CategoryActionsMenu({ isFolder, onAdd, onEdit, onDelete }: CategoryActionsMenuProps) {
+export function CategoryActionsMenu({ isFolder, onAdd, onEdit, onDelete, onShare }: CategoryActionsMenuProps) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const btnRef = useRef<HTMLButtonElement>(null)
@@ -85,6 +86,18 @@ export function CategoryActionsMenu({ isFolder, onAdd, onEdit, onDelete }: Categ
             <Pencil size={15} className="text-surface-400" />
             Renombrar
           </button>
+          
+          {onShare && (
+            <button
+              type="button"
+              onClick={() => handleAction(onShare)}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-surface-700 hover:bg-surface-100 dark:text-surface-200 dark:hover:bg-surface-800"
+            >
+              <Users size={15} className="text-surface-400" />
+              Compartir
+            </button>
+          )}
+
           <div className="my-1 h-px bg-surface-100 dark:bg-surface-800" />
           <button
             type="button"
